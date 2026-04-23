@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Francis Ngannou Foundation - Galerie</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, 'Segoe UI', 'Poppins', sans-serif;
+            background: #0a0a0a;
+            color: white;
+            line-height: 1.5;
+        }
+
+        .navbar {
+            background: #0a0a0a;
+            padding: 1.2rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            color: #e6b422;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #e6b422;
+        }
+
+        .section {
+            padding: 4rem 2rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        .section-sub {
+            text-align: center;
+            color: #5a5a6e;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background:  0 25px 40px rgba(0,0,0,0.15);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 40px rgba(0,0,0,0.15);
+        }
+
+        .card-img {
+
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #111;
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: #4b5563;
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-img {
+            max-width: 90%;
+            max-height: 80%;
+            border-radius: 12px;
+        }
+
+        .close-lb {
+            position: absolute;
+            top: 25px;
+            right: 35px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close-lb:hover {
+            color: #e6b422;
+        }
+
+        .lb-caption {
+            color: white;
+            margin-top: 20px;
+            font-size: 1.2rem;
+            background: rgba(0,0,0,0.6);
+            padding: 8px 20px;
+            border-radius: 40px;
+        }
+
+        footer {
+            background: #0a0a0a;
+            color: #aaa;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .section {
+                padding: 2rem 1rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">🇨🇲 FRANCIS NGANNOU FOUNDATION</div>
+    <ul class="nav-links">
+        <li><a href="./home.html">Accueil</a></li>
+        <li><a href="./about.html">Fondation</a></li>
+        <li><a href="./statut.html">Statut</a></li>
+        <li><a href="./partenaire.html">S'engager</a></li>
+    </ul>
+</nav>
+
+<main>
+    <!-- SECTION 1 : CHAMPION -->
+    <div class="section">
+        <h2 class="section-title">🏆 NGANNOU CHAMPION</h2>
+        <p class="section-sub">L'héritage du combat, la puissance et la détermination</p>
+        <div class="gallery-grid">
+            <!-- CARTE 1 - Remplacez SOURCE_IMAGE par votre chemin -->
+            <div class="card" onclick="openLightbox('champion1.jpg', 'UFC Heavyweight Glory')">
+                <img class="card-img" src="./champion1.jpg" alt="Ngannou champion">
+                <div class="card-content">
+                    <div class="card-title">UFC Heavyweight Glory</div>
+                    <div class="card-desc">Ngannou champion du monde, poings de légende.</div>
+                </div>
+            </div>
+           
+            <!-- CARTE 3 -->
+            <div class="card" onclick="openLightbox('champion2.jpg'), 'La ceinture historique'">
+                <img class="card-img" src="./champion2.jpg" alt="Ceinture">
+                <div class="card-content">
+                    <div class="card-title">La ceinture historique</div>
+                    <div class="card-desc">Le sacre qui a marqué l'Afrique et le monde.</div>
+                </div>
+            </div>
+            <!-- CARTE 4 -->
+            <div class="card" onclick="openLightbox('champion3.jpg', 'Combat mythique')">
+                <img class="card-img" src="champion3.jpg" alt="Combat">
+                <div class="card-content">
+                    <div class="card-title">Combat mythique</div>
+                    <div class="card-desc">Soir de guerre, soir de gloire.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+      <!-- SECTION 3 : VIE predateur -->
+    <div class="section">
+        <h2 class="section-title"> Le Monstre</h2>
+        <p class="section-sub">le Prédator</p>
+        <div class="gallery-grid">
+            <div class="card" onclick="openLightbox('predator1.jpg', 'Visite à l\'orphelinat')">
+                <img class="card-img" src="./predator1.jpg" alt="Orphelinat" loading="lazy">
+                <div class="card-content">
+                    <div class="card-title">Le guerrier au sang chaud</div>
+                    <div class="card-desc">Tape les gens pour vivre.</div>
+                </div>
+            </div>
+            <div class="card" onclick="openLightbox('prdator2.jpg', 'Dans les rues de Douala')">
+                <img class="card-img" src="./prdator2.jpg" alt="Douala" loading="lazy">
+                <div class="card-content">
+                     <div class="card-title">Le guerrier au sang chaud</div>
+                    <div class="card-desc">Tape les gens pour vivre.</div>
+                </div>
+            </div>
+            <div class="card" onclick="openLightbox('predator3.jpg', 'Ambassadeur d\'espoir')">
+                <img class="card-img" src="predator3.jpg" alt="Discours" loading="lazy">
+                <div class="card-content">
+                      <div class="card-title">Le guerrier au sang chaud</div>
+                    <div class="card-desc">Tape les gens pour vivre.</div>
+                </div>
+            </div>
+           
+        </div>
+    </div>
+
+
+    <!-- SECTION 2 : MÈRE & FAMILLE -->
+    <div class="section">
+        <h2 class="section-title">❤️ NGANNOU & SA MÈRE</h2>
+        <p class="section-sub">Les racines, l'amour et les moments précieux en famille</p>
+        <div class="gallery-grid">
+            <div class="card" onclick="openLightbox('mere1.jpg', 'Le soutien sans faille')">
+                <img class="card-img" src="back1.jpg" alt="Mère et fils" loading="lazy">
+                <div class="card-content">
+                    <div class="card-title">Le soutien sans faille</div>
+                    <div class="card-desc">Sa mère, première source d'inspiration.</div>
+                </div>
+            </div>
+            <div class="card" onclick="openLightbox('mere2.jpg', 'Retour au Cameroun')">
+                <img class="card-img" src="back3.jpg" alt="Retour au pays" loading="lazy">
+                <div class="card-content">
+                    <div class="card-title">Fierté d'une mère</div>
+                    <div class="card-desc">Retrouvailles émouvantes en famille.</div>
+                </div>
+            </div>
+            <div class="card" onclick="openLightbox('back2.jpg', 'Fierté d une mère')">
+                <img class="card-img" src="back2.jpg" alt="Fierté" loading="lazy">
+                <div class="card-content">
+                    <div class="card-title">Moment complice</div>
+                    <div class="card-desc">Sourires et souvenirs inoubliables.</div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+
+
+
+    
+    <!-- SECTION 3 : VIE QUOTIDIENNE -->
+    <div class="section">
+        <h2 class="section-title">🌍 SA VIE, SON ÂME</h2>
+        <p class="section-sub">le Prédator</p>
+        <div class="gallery-grid">
+            <div class="card" onclick="openLightbox('fd1.jpg', 'Visite à l\'orphelinat')">
+                <img class="card-img" src="fd1.jpg" alt="Orphelinat" loading="lazy">
+                <div class="card-content">
+                    <div class="card-title">Le debut d'un rêve</div>
+                    <div class="card-desc">Une pesée qui prend vie.</div>
+                </div>
+            </div>
+            <div class="card" onclick="openLightbox('fd2.jpg', 'Dans les rues de Douala')">
+                <img class="card-img" src="fd2.jpg" alt="Douala" loading="lazy">
+                <div class="card-content">
+                    <div class="card-title">Dans les rues de Douala</div>
+                    <div class="card-desc">Humilité et partage.</div>
+                </div>
+            </div>
+            <div class="card" onclick="openLightbox('fd3.jpg', 'Ambassadeur d\'espoir')">
+                <img class="card-img" src="fd3jpg.jpg" alt="Discours" loading="lazy">
+                <div class="card-content">
+                    <div class="card-title">Ambassadeur d'espoir</div>
+                    <div class="card-desc">Discours devant la jeunesse africaine.</div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+
+ <!-- SECTION 3 : sporty -->
+    <div class="section">
+        <h2 class="section-title">🌍 Ministère des Sprots</h2>
+        <p class="section-sub">CAAF</p>
+        <div class="gallery-grid">
+            <div class="card" onclick="openLightbox('M1.jpg', 'Visite')">
+                <img class="card-img" src="M1.jpg" alt="Orphelinat" loading="lazy">
+                <div class="card-content">
+                    <div class="card-title">Une poignet de main</div>
+                    <!-- <div class="card-desc">Une poignet de main.</div> -->
+                </div>
+            </div>
+            <div class="card" onclick="openLightbox('/M2.jpg', 'Visite')">
+                <img class="card-img" src="M2.jpg" alt="Douala" loading="lazy">
+                <div class="card-content">
+                    <div class="card-title">Présentation</div>
+                    <!-- <div class="card-desc">Humilité et partage.</div> -->
+                </div>
+            </div>
+            <div class="card" onclick="openLightbox('M3.jpg', 'Visite')">
+                <img class="card-img" src="M3.jpg" alt="Discours" loading="lazy">
+                <div class="card-content">
+                   
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2025 Francis Ngannou Foundation - Galerie inspirante</p>
+</footer>
+
+<!-- Lightbox -->
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <span class="close-lb" onclick="closeLightbox()">&times;</span>
+    <img class="lightbox-img" src="" alt="Aperçu">
+    <div class="lb-caption"></div>
+</div>
+
+<script>
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.querySelector(".lightbox-img");
+    const lbCaption = document.querySelector(".lb-caption");
+
+    function openLightbox(imgSrc, title) {
+        lightboxImg.src = imgSrc;
+        lbCaption.textContent = title;
+        lightbox.classList.add("active");
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+        lightbox.classList.remove("active");
+        document.body.style.overflow = "";
+        lightboxImg.src = "";
+    }
+</script>
+</body>
+</html>

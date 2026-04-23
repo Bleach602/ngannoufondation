@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Francis Ngannou Foundation | Notre mission & réalisations</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #050505;
+      color: #e5e5e5;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --bg-dark: #0a0a0a;
+      --bg-card: #111111;
+      --bg-elevated: #1a1a1a;
+      --primary-gold: #c9a03d;
+      --primary-gold-dark: #a07e2f;
+      --primary-gold-light: #dbb45c;
+      --text-dim: #b0b0b0;
+      --text-light: #e0e0e0;
+      --border-dark: #252525;
+      --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    h1, h2, h3, h4, .nav-links a, .btn, .logo {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* HEADER */
+    header {
+      background: rgba(5, 5, 5, 0.96);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(201, 160, 61, 0.2);
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .logo h1 {
+      font-size: 1.5rem;
+      background: linear-gradient(135deg, #ffffff 30%, var(--primary-gold) 80%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .logo p {
+      font-size: 0.65rem;
+      letter-spacing: 2.5px;
+      font-weight: 600;
+      color: var(--primary-gold);
+      margin-top: 5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-light);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--primary-gold);
+    }
+
+    .donate-btn {
+      background: var(--primary-gold);
+      color: #0a0a0a !important;
+      padding: 8px 24px;
+      border-radius: 40px;
+      font-weight: 800;
+    }
+    .donate-btn:hover {
+      background: var(--primary-gold-light);
+      transform: translateY(-2px);
+    }
+
+    /* PAGE HEADER */
+    .page-header {
+      background: radial-gradient(ellipse at 70% 20%, #14100a 0%, #020202 100%);
+      padding: 70px 0 60px;
+      text-align: center;
+      border-bottom: 1px solid rgba(201,160,61,0.2);
+    }
+    .page-header h1 {
+      font-size: 3rem;
+      color: white;
+    }
+    .page-header h1 span {
+      color: var(--primary-gold);
+    }
+    .page-header p {
+      color: var(--text-dim);
+      max-width: 700px;
+      margin: 1rem auto 0;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 70px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      display: inline-block;
+      color: white;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 0;
+      width: 70px;
+      height: 3px;
+      background: var(--primary-gold);
+    }
+    .section-sub {
+      color: var(--text-dim);
+      margin-bottom: 2rem;
+    }
+
+    /* DOMAINES GRID */
+    .domains-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+    .domain-card {
+      background: var(--bg-card);
+      border-radius: 24px;
+      padding: 30px 24px;
+      border: 1px solid var(--border-dark);
+      transition: var(--transition);
+      text-align: center;
+    }
+    .domain-card:hover {
+      border-color: var(--primary-gold);
+      transform: translateY(-5px);
+    }
+    .domain-icon {
+      font-size: 2.5rem;
+      color: var(--primary-gold);
+      margin-bottom: 20px;
+    }
+    .domain-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+      color: white;
+    }
+    .domain-card p {
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+
+    /* PARTENARIAT CARD */
+    .partnership-card {
+      background: linear-gradient(135deg, #0f0c08 0%, #080808 100%);
+      border-radius: 28px;
+      padding: 40px;
+      border: 1px solid rgba(201,160,61,0.3);
+      margin: 30px 0;
+    }
+    .partnership-card h3 {
+      color: var(--primary-gold);
+      font-size: 1.6rem;
+      margin-bottom: 16px;
+    }
+    .highlight-partner {
+      background: rgba(201,160,61,0.12);
+      padding: 4px 12px;
+      border-radius: 40px;
+      display: inline-block;
+      font-weight: 600;
+    }
+
+    /* REALISATIONS LIST */
+    .realisations-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      margin: 30px 0;
+    }
+    .real-item {
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: 28px;
+      border-left: 4px solid var(--primary-gold);
+    }
+    .real-item i {
+      font-size: 1.8rem;
+      color: var(--primary-gold);
+      margin-bottom: 12px;
+    }
+    .real-item h4 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: white;
+    }
+
+    /* PROJETS RECENTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 30px;
+    }
+    .project-card {
+      background: var(--bg-elevated);
+      border-radius: 24px;
+      padding: 32px;
+      text-align: center;
+      transition: var(--transition);
+    }
+    .project-card:hover {
+      background: #1e1b16;
+      transform: translateY(-4px);
+    }
+    .project-card i {
+      font-size: 2.2rem;
+      color: var(--primary-gold);
+      margin-bottom: 18px;
+    }
+    .project-card h3 {
+      color: white;
+      margin-bottom: 12px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #020202;
+      border-top: 1px solid #1f1c18;
+      padding: 55px 0 30px;
+    }
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+    .social-links a {
+      color: #aaa;
+      margin-right: 22px;
+      font-size: 1.4rem;
+      transition: var(--transition);
+    }
+    .social-links a:hover {
+      color: var(--primary-gold);
+    }
+    .copyright {
+      text-align: center;
+      margin-top: 55px;
+      font-size: 0.75rem;
+      border-top: 1px solid #1a1a1a;
+      padding-top: 30px;
+      color: #6b6b6b;
+    }
+
+    @media (max-width: 900px) {
+      .navbar {
+        flex-direction: column;
+        text-align: center;
+      }
+      .nav-links {
+        justify-content: center;
+      }
+      .page-header h1 {
+        font-size: 2.2rem;
+      }
+      .container {
+        padding: 0 24px;
+      }
+      section {
+        padding: 50px 0;
+      }
+      .partnership-card {
+        padding: 28px;
+      }
+    }
+    @media (max-width: 550px) {
+      .page-header h1 {
+        font-size: 1.8rem;
+      }
+      .section-title {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="navbar">
+      <div class="logo">
+        <h1>FRANCIS NGANNOU<br><span style="font-size:0.7rem;">FOUNDATION</span></h1>
+        <p>LEGACY OF RESILIENCE</p>
+      </div>
+      <ul class="nav-links">
+        <li><a href="./home.html">Accueil</a></li>
+        <li><a href="./about.html">À propos</a></li>
+        <li><a href="./statut.html" class="active">Mission & statuts</a></li>
+        <li><a href="./gallery.html">Galerie</a></li>
+        <li><a href="./partenaire.html">Membre</a></li>
+        <li><a href="#" class="donate-btn">⚡ Faire un don</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="page-header">
+    <div class="container">
+      <h1>Notre <span>mission</span> & nos <span>réalisations</span></h1>
+      <p>Depuis 2018, la Francis Ngannou Foundation agit concrètement pour les populations vulnérables du Cameroun et d'Afrique.</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- MISSION & DOMAINES -->
+    <section>
+      <h2 class="section-title">🎯 Mission & Domaines d'Action</h2>
+      <p style="margin-bottom: 20px; font-size: 1.05rem;">Créée en 2018, la fondation a pour mission de venir en aide aux populations vulnérables et marginalisées souvent oubliées par les circuits philanthropiques traditionnels. Elle concentre ses efforts dans plusieurs secteurs clés :</p>
+     
+      <div class="domains-grid">
+        <div class="domain-card">
+          <div class="domain-icon"><i class="fas fa-graduation-cap"></i></div>
+          <h3>Éducation</h3>
+          <p>Offrir un accès à une éducation de qualité pour tous les enfants, sans distinction.</p>
+        </div>
+        <div class="domain-card">
+          <div class="domain-icon"><i class="fas fa-heartbeat"></i></div>
+          <h3>Santé</h3>
+          <p>Améliorer les infrastructures médicales et sensibiliser à la santé mentale.</p>
+        </div>
+        <div class="domain-card">
+          <div class="domain-icon"><i class="fas fa-futbol"></i></div>
+          <h3>Sport & Arts</h3>
+          <p>Fournir des infrastructures pour révéler les talents et structurer la pratique.</p>
+        </div>
+        <div class="domain-card">
+          <div class="domain-icon"><i class="fas fa-hand-holding-heart"></i></div>
+          <h3>Aide d'urgence</h3>
+          <p>Soutenir les familles en période de crise (alimentaire, sanitaire, climatique).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINANCEMENT PAR TIERCES PERSONNES -->
+    <section>
+      <h2 class="section-title">🤝 Financement par des Tierces Personnes</h2>
+      <div class="partnership-card">
+        <h3>Un modèle collaboratif unique</h3>
+        <p>Le financement des projets repose sur un modèle collaboratif impliquant des partenariats avec des entreprises privées. Un exemple notable est la construction du complexe sportif <strong class="highlight-partner">"Arena & Academy" à Douala</strong>, dont le projet a été mené en partenariat avec <strong>Premier Bet</strong> et <strong>La Royale des Jeux</strong>, deux entreprises nationales spécialisées dans les jeux et paris sportifs.</p>
+        <p style="margin-top: 20px;">Ce modèle de co-financement est explicitement revendiqué comme un moyen d'offrir des opportunités aux jeunes Camerounais et de créer des conditions d'entraînement adéquates pour le développement du sport de haut niveau.</p>
+      </div>
+    </section>
+
+    <!-- RÉALISATIONS CONCRÈTES -->
+    <section>
+      <h2 class="section-title">🏆 Réalisations Concrètes</h2>
+      <p class="section-sub">Depuis sa création, la fondation a mené plusieurs actions significatives sur le terrain :</p>
+      <div class="realisations-grid">
+        <div class="real-item">
+          <i class="fas fa-building"></i>
+          <h4>Infrastructures sportives</h4>
+          <p>Construction des deux premières salles de sport certifiées MMA au Cameroun et en Afrique centrale, situées à Douala, avec le soutien de sponsors privés.</p>
+        </div>
+        <div class="real-item">
+          <i class="fas fa-chalkboard-user"></i>
+          <h4>Soutien éducatif</h4>
+          <p>Rénovation, modernisation et agrandissement de dizaines d'écoles à travers le pays, avec distribution de matériel scolaire à des milliers d'enfants.</p>
+        </div>
+        <div class="real-item">
+          <i class="fas fa-hand-holding-medical"></i>
+          <h4>Aide pendant la crise du COVID-19</h4>
+          <p>Distribution de produits alimentaires et d'aides financières à plus de 1 000 familles à faible revenu.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJETS RÉCENTS ET ÉVOLUTIONS -->
+    <section style="border-bottom: none;">
+      <h2 class="section-title">📈 Projets Récents et Évolutions</h2>
+      <p class="section-sub">La fondation continue d'étendre son impact avec des projets ambitieux :</p>
+      <div class="projects-grid">
+        <div class="project-card">
+          <i class="fas fa-hospital-user"></i>
+          <h3>Hôpital Mère-Enfant</h3>
+          <p>Planification du tout premier hôpital pour femmes, maternité et pédiatrie dans la région de l'Ouest du Cameroun.</p>
+        </div>
+        <div class="project-card">
+          <i class="fas fa-dumbbell"></i>
+          <h3>"Arena & Academy"</h3>
+          <p>Poursuite du projet en collaboration avec Premier Bet et La Royale des Jeux, visant à fédérer les acteurs des sports de combat et à servir d'incubateur de talents.</p>
+        </div>
+        <div class="project-card">
+          <i class="fas fa-chart-line"></i>
+          <h3>Extension nationale</h3>
+          <p>Déploiement de nouveaux programmes éducatifs et sportifs dans plusieurs régions du Cameroun grâce aux partenariats internationaux.</p>
+        </div>
+      </div>
+
+      <!-- Note additionnelle -->
+      <div style="margin-top: 40px; background: rgba(201,160,61,0.05); border-radius: 20px; padding: 24px; text-align: center; border: 1px solid #222;">
+        <i class="fas fa-seedling" style="color: var(--primary-gold); font-size: 1.8rem;"></i>
+        <p style="margin-top: 12px;"><strong style="color: var(--primary-gold);">Depuis 6 ans, la fondation est autofinancée à 100% par Francis Ngannou.</strong><br>Aujourd'hui, nous ouvrons nos portes aux partenaires internationaux pour amplifier l'impact et toucher des milliers de vies supplémentaires.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-logo">
+        <h3>FRANCIS NGANNOU<br><span style="font-size:0.75rem;">FOUNDATION</span></h3>
+        <p style="margin-top: 12px; color: #888;">Forge the future. One child at a time.</p>
+      </div>
+      <div>
+        <h4 style="color: white;">Contact officiel</h4>
+        <!-- <p><i class="fas fa-envelope" style="color: var(--primary-gold);"></i> hello@francisngannoufoundation.com</p> -->
+        <p><i class="fas fa-map-marker-alt"></i> Douala & Yaoundé, Cameroun</p>
+      </div>
+      <div>
+        <h4 style="color: white;">Suivre</h4>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">
+      <p>© 2025 Francis Ngannou Foundation — Créée en 2018 · Mission humanitaire & sportive au Cameroun.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Navigation active highlight
+  const navLinks = document.querySelectorAll('.nav-links a');
+  navLinks.forEach(link => {
+    if(link.getAttribute('href') === '#' && link.innerText === 'Mission & statuts') {
+      link.classList.add('active');
+    }
+    if(link.getAttribute('href') === 'statuts.html') {
+      link.classList.add('active');
+    }
+  });
+</script>
+</body>
+</html>

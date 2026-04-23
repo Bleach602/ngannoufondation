@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Francis Ngannou Foundation | Adhésion & Soutien</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #050505;
+      color: #e5e5e5;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --bg-dark: #0a0a0a;
+      --bg-card: #111111;
+      --bg-elevated: #1a1a1a;
+      --primary-gold: #c9a03d;
+      --primary-gold-dark: #a07e2f;
+      --primary-gold-light: #dbb45c;
+      --text-dim: #b0b0b0;
+      --text-light: #e0e0e0;
+      --border-dark: #252525;
+      --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    h1, h2, h3, h4, .nav-links a, .btn, .logo {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* HEADER */
+    header {
+      background: rgba(5, 5, 5, 0.96);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(201, 160, 61, 0.2);
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .logo h1 {
+      font-size: 1.5rem;
+      background: linear-gradient(135deg, #ffffff 30%, var(--primary-gold) 80%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .logo p {
+      font-size: 0.65rem;
+      letter-spacing: 2.5px;
+      font-weight: 600;
+      color: var(--primary-gold);
+      margin-top: 5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-light);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--primary-gold);
+    }
+
+    .donate-btn {
+      background: var(--primary-gold);
+      color: #0a0a0a !important;
+      padding: 8px 24px;
+      border-radius: 40px;
+      font-weight: 800;
+    }
+    .donate-btn:hover {
+      background: var(--primary-gold-light);
+      transform: translateY(-2px);
+    }
+
+    /* PAGE HEADER */
+    .page-header {
+      background: radial-gradient(ellipse at 70% 20%, #14100a 0%, #020202 100%);
+      padding: 70px 0 60px;
+      text-align: center;
+      border-bottom: 1px solid rgba(201,160,61,0.2);
+    }
+    .page-header h1 {
+      font-size: 3rem;
+      color: white;
+    }
+    .page-header h1 span {
+      color: var(--primary-gold);
+    }
+    .page-header p {
+      color: var(--text-dim);
+      max-width: 700px;
+      margin: 1rem auto 0;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 70px 0;
+    }
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      display: inline-block;
+      color: white;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 0;
+      width: 70px;
+      height: 3px;
+      background: var(--primary-gold);
+    }
+
+    /* CARTES MEMBRES */
+    .membership-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 35px;
+      margin: 40px 0;
+    }
+    .member-card {
+      background: var(--bg-card);
+      border-radius: 32px;
+      padding: 40px 32px;
+      border: 1px solid var(--border-dark);
+      transition: var(--transition);
+      position: relative;
+    }
+    .member-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--primary-gold);
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.5);
+    }
+    .member-badge {
+      position: absolute;
+      top: -12px;
+      right: 30px;
+      background: var(--primary-gold);
+      color: #0a0a0a;
+      padding: 6px 18px;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+    .member-card h2 {
+      font-size: 1.8rem;
+      color: white;
+      margin: 20px 0 10px;
+    }
+    .price {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--primary-gold);
+      margin: 15px 0;
+    }
+    .price small {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #aaa;
+    }
+    .benefits-list {
+      list-style: none;
+      margin: 25px 0;
+    }
+    .benefits-list li {
+      margin: 12px 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.9rem;
+    }
+    .benefits-list li i {
+      color: var(--primary-gold);
+      width: 20px;
+    }
+    .btn-member {
+      background: transparent;
+      border: 2px solid var(--primary-gold);
+      color: var(--primary-gold);
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      width: 100%;
+      font-size: 1rem;
+      margin-top: 20px;
+    }
+    .btn-member:hover {
+      background: var(--primary-gold);
+      color: #0a0a0a;
+    }
+
+    /* FORMULAIRES SPECIFIQUES */
+    .form-container {
+      display: none;
+      margin: 30px 0 50px;
+      background: linear-gradient(135deg, #0c0c0c 0%, #050505 100%);
+      border-radius: 40px;
+      padding: 40px;
+      border: 1px solid rgba(201,160,61,0.3);
+      animation: fadeIn 0.4s ease;
+    }
+    .form-container.active-form {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .form-container h3 {
+      font-size: 1.8rem;
+      color: var(--primary-gold);
+      margin-bottom: 10px;
+    }
+    .form-container .price-badge {
+      font-size: 1.2rem;
+      margin-bottom: 25px;
+      color: #ccc;
+    }
+    .form-group {
+      margin-bottom: 22px;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--text-light);
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 14px 18px;
+      background: #1a1a1a;
+      border: 1px solid var(--border-dark);
+      border-radius: 16px;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      transition: var(--transition);
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary-gold);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .submit-btn {
+      background: var(--primary-gold);
+      color: #0a0a0a;
+      padding: 16px 32px;
+      border: none;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: var(--transition);
+      width: 100%;
+      margin-top: 10px;
+    }
+    .submit-btn:hover {
+      background: var(--primary-gold-light);
+      transform: translateY(-2px);
+    }
+    .close-form {
+      background: transparent;
+      border: 1px solid #444;
+      color: #aaa;
+      padding: 8px 20px;
+      border-radius: 30px;
+      cursor: pointer;
+      margin-bottom: 20px;
+      transition: var(--transition);
+    }
+    .close-form:hover {
+      border-color: var(--primary-gold);
+      color: var(--primary-gold);
+    }
+    .success-message {
+      background: rgba(201,160,61,0.15);
+      border: 1px solid var(--primary-gold);
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+      margin-top: 20px;
+      display: none;
+    }
+
+    /* WHY SECTION */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin: 40px 0;
+    }
+    .why-card {
+      text-align: center;
+      padding: 30px;
+      background: var(--bg-elevated);
+      border-radius: 24px;
+    }
+    .why-card i {
+      font-size: 2.5rem;
+      color: var(--primary-gold);
+      margin-bottom: 15px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #020202;
+      border-top: 1px solid #1f1c18;
+      padding: 55px 0 30px;
+      margin-top: 40px;
+    }
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+    .social-links a {
+      color: #aaa;
+      margin-right: 22px;
+      font-size: 1.4rem;
+      transition: var(--transition);
+    }
+    .social-links a:hover {
+      color: var(--primary-gold);
+    }
+    .copyright {
+      text-align: center;
+      margin-top: 55px;
+      font-size: 0.75rem;
+      border-top: 1px solid #1a1a1a;
+      padding-top: 30px;
+      color: #6b6b6b;
+    }
+
+    @media (max-width: 900px) {
+      .navbar {
+        flex-direction: column;
+        text-align: center;
+      }
+      .nav-links {
+        justify-content: center;
+      }
+      .page-header h1 {
+        font-size: 2.2rem;
+      }
+      .container {
+        padding: 0 24px;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .form-container {
+        padding: 25px;
+      }
+    }
+    @media (max-width: 550px) {
+      .page-header h1 {
+        font-size: 1.8rem;
+      }
+      .member-card h2 {
+        font-size: 1.4rem;
+      }
+      .price {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="navbar">
+      <div class="logo">
+        <h1>FRANCIS NGANNOU<br><span style="font-size:0.7rem;">FOUNDATION</span></h1>
+        <p>LEGACY OF RESILIENCE</p>
+      </div>
+      <ul class="nav-links">
+        <li><a href="home.html">Accueil</a></li>
+        <li><a href="./about.html">À propos</a></li>
+        <li><a href="./gallery.html">Galeries</a></li>
+        <li><a href="./statut.html">Statut</a></li>
+        <li><a href="#" class="active">Adhésion</a></li>
+        <li><a href="#" class="donate-btn">⚡ Faire un don</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="page-header">
+    <div class="container">
+      <h1>Devenir <span>membre</span><br>de la fondation</h1>
+      <p>Nous croyons que chaque soutien compte pour construire un avenir meilleur. En vous enregistrant officiellement en tant que membre, vous ne nous soutenez pas seulement : vous intégrez une communauté engagée et bénéficiez d'avantages exclusifs conçus pour valoriser votre engagement.</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- FORMULES D'ADHÉSION -->
+    <section>
+      <h2 class="section-title">Formules d'adhésion</h2>
+      <p style="margin-bottom: 20px;">Nous vous proposons deux formules adaptées à vos possibilités et à vos aspirations.</p>
+     
+      <div class="membership-grid">
+        <!-- MEMBRE SIMPLE -->
+        <div class="member-card">
+          <div class="member-badge">POPULAIRE</div>
+          <h2>Membre Simple</h2>
+          <div class="price">750 € <small></small></div>
+          <ul class="benefits-list">
+            <li><i class="fas fa-check-circle"></i> Reconnaissance officielle sur notre site (avec accord)</li>
+            <li><i class="fas fa-check-circle"></i> Accès prioritaire aux rapports d'activité</li>
+            <li><i class="fas fa-check-circle"></i> Invitations aux événements (conférences, rencontres)</li>
+            <li><i class="fas fa-check-circle"></i> Newsletter exclusive</li>
+            <li><i class="fas fa-check-circle"></i> Attestation fiscale pour déduction fiscale</li>
+          </ul>
+          <button class="btn-member" onclick="showForm('simple')">📝 Adhérer - Membre Simple</button>
+        </div>
+
+        <!-- MEMBRE VIP -->
+        <div class="member-card">
+          <div class="member-badge">IMPACT DIRECT</div>
+          <h2>Membre VIP</h2>
+          <div class="price">1 500 £ <small></small></div>
+          <ul class="benefits-list">
+            <li><i class="fas fa-check-circle"></i> Tous les avantages du Membre Simple</li>
+            <li><i class="fas fa-check-circle"></i> Visibilité renforcée (logo page Partenaires)</li>
+            <li><i class="fas fa-check-circle"></i> Accès privilégié à des événements réservés</li>
+            <li><i class="fas fa-check-circle"></i> Influence directe : financez des projets spécifiques</li>
+            <li><i class="fas fa-check-circle"></i> Rencontres personnalisées avec notre directeur</li>
+            <li><i class="fas fa-check-circle"></i> Contribution clé reconnue dans notre rapport annuel</li>
+          </ul>
+          <button class="btn-member" onclick="showForm('vip')">⭐ Adhérer - Membre VIP</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMULAIRE MEMBRE SIMPLE -->
+    <div id="simpleForm" class="form-container">
+      <button class="close-form" onclick="hideForms()"><i class="fas fa-times"></i> Fermer</button>
+      <h3><i class="fas fa-user-plus"></i> Adhésion Membre Simple</h3>
+      <div class="price-badge">Contribution : 750 € </div>
+      <form id="simpleMembershipForm" action="#" method="POST" enctype="multipart/form-data">
+        <div class="form-row">
+          <div class="form-group">
+            <label><i class="fas fa-user"></i> Nom complet *</label>
+            <input type="text" id="simpleName" name="simpleName" required placeholder="Jean Dupont">
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-envelope"></i> Email *</label>
+            <input type="email" id="simpleEmail" name="simpleEmail" required placeholder="contact@exemple.com">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label><i class="fas fa-phone"></i> Téléphone</label>
+            <input type="tel" id="simplePhone" name="simplePhone" placeholder="+237 XXX XXX XXX">
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-building"></i> Organisation / Entreprise</label>
+            <input type="text" id="simpleOrg" name="simpleOrg" placeholder="Votre structure (optionnel)">
+          </div>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-map-marker-alt"></i> Pays *</label>
+          <input type="text" id="simpleCountry" name="simpleCountry" required placeholder="Cameroun / France / etc.">
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-check-square"></i> Consentement *</label>
+          <label style="display: flex; align-items: center; gap: 10px; font-weight: normal;">
+            <input type="checkbox" id="simpleConsent" name="simpleConsent" required style="width: auto;"> J'accepte que mes informations soient utilisées pour mon adhésion et la communication relative à la fondation.
+          </label>
+        </div>
+        <button type="submit" class="submit-btn" onclick="showmessage()"><i class="fas fa-hand-holding-heart"></i> Valider mon adhésion (750 €)</button>
+      </form>
+    </div>
+
+    <!-- FORMULAIRE MEMBRE VIP (avec champ photo) -->
+    <div id="vipForm" class="form-container">
+      <button class="close-form" onclick="hideForms()"><i class="fas fa-times"></i> Fermer</button>
+      <h3><i class="fas fa-crown"></i> Adhésion Membre VIP</h3>
+      <div class="price-badge">Contribution : 1 500 £ </div>
+      <form id="vipMembershipForm" action="#" method="POST" enctype="multipart/form-data">
+        <div class="form-row">
+          <div class="form-group">
+            <label><i class="fas fa-user"></i> Nom complet *</label>
+            <input type="text" id="vipName" name="vipName" required placeholder="Nom et prénom">
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-envelope"></i> Email professionnel *</label>
+            <input type="email" id="vipEmail" name="vipEmail" required placeholder="contact@entreprise.com">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label><i class="fas fa-phone"></i> Téléphone direct *</label>
+            <input type="tel" id="vipPhone" name="vipPhone" required placeholder="+237 XXX XXX XXX">
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-building"></i> Organisation / Société *</label>
+            <input type="text" id="vipOrg" name="vipOrg" required placeholder="Nom de votre entreprise / structure">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label><i class="fas fa-map-marker-alt"></i> Pays *</label>
+            <input type="text" id="vipCountry" name="vipCountry" required placeholder="Pays">
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-tag"></i> Type de structure</label>
+            <select id="vipType" name="vipType">
+              <option value="Entreprise privée">Entreprise privée</option>
+              <option value="Fondation">Fondation</option>
+              <option value="Institution publique">Institution publique</option>
+              <option value="Particulier">Particulier (haut revenu)</option>
+              <option value="Autre">Autre</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-project-diagram"></i> Projet spécifique à financer (optionnel mais recommandé)</label>
+          <textarea id="vipProject" name="vipProject" rows="2" placeholder="Ex: construction salle MMA, bourses, hôpital mère-enfant..."></textarea>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-chart-line"></i> Budget indicatif annuel (€/£)</label>
+          <input type="text" id="vipBudget" name="vipBudget" placeholder="Ex: 5 000 €, 20 000 £">
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-handshake"></i> Type d'accompagnement souhaité</label>
+          <select id="vipSupport" name="vipSupport">
+            <option value="Financier uniquement">Financier uniquement</option>
+            <option value="Mécénat de compétences">Mécénat de compétences</option>
+            <option value="Partenariat stratégique">Partenariat stratégique</option>
+            <option value="Visites de projets & suivi terrain">Visites de projets & suivi terrain</option>
+          </select>
+        </div>
+       
+        <!-- CHAMP PHOTO POUR VIP (OBLIGATOIRE) -->
+        <div class="form-group">
+          <label><i class="fas fa-camera"></i> Photo / Logo de l'organisation * (obligatoire VIP)</label>
+          <input type="file" name="vip_photo" accept="image/*" required style="padding: 10px; background: #1a1a1a; border-radius: 16px; color: white;">
+          <small style="color: #888;">Format JPG, PNG (max 5 Mo)</small>
+          <div id="photoPreview" style="margin-top: 10px;"></div>
+        </div>
+       
+        <div class="form-group">
+          <label><i class="fas fa-check-square"></i> Consentement *</label>
+          <label style="display: flex; align-items: center; gap: 10px; font-weight: normal;">
+            <input type="checkbox" id="vipConsent" name="vipConsent" required style="width: auto;"> J'accepte d'être recontacté pour un échange personnalisé et souhaite recevoir les documents d'engagement VIP.
+          </label>
+        </div>
+        <button type="submit" class="submit-btn" onclick="showmessage()"><i class="fas fa-gem"></i> Devenir Membre VIP</button>
+      </form>
+    </div>
+
+    <!-- POURQUOI NOUS REJOINDRE -->
+    <section>
+      <h2 class="section-title">Pourquoi nous rejoindre ?</h2>
+      <div class="why-grid">
+        <div class="why-card">
+          <i class="fas fa-hands-helping"></i>
+          <h3>Agir concrètement</h3>
+          <p>Chaque adhésion finance directement nos programmes sur le terrain.</p>
+        </div>
+        <div class="why-card">
+          <i class="fas fa-users"></i>
+          <h3>Rejoindre un réseau</h3>
+          <p>Échangez avec d'autres membres engagés et des experts.</p>
+        </div>
+        <div class="why-card">
+          <i class="fas fa-chart-line"></i>
+          <h3>Transparence totale</h3>
+          <p>Nous garantissons un suivi rigoureux de l'utilisation des fonds.</p>
+        </div>
+      </div>
+      <div style="text-align: center; margin-top: 40px; padding: 30px; background: rgba(201,160,61,0.05); border-radius: 28px;">
+        <p style="font-size: 1.1rem;"><strong>Ensemble, nous pouvons faire la différence. Choisissez votre niveau d’engagement et devenez un acteur clé de notre mission.</strong></p>
+        <p style="margin-top: 20px; color: var(--primary-gold);">Avec toute notre gratitude,<br>Francis Ngannou</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-logo">
+        <h3>FRANCIS NGANNOU<br><span style="font-size:0.75rem;">FOUNDATION</span></h3>
+        <p style="margin-top: 12px; color: #888;">Forge the future. One child at a time.</p>
+      </div>
+      <div>
+        <h4 style="color: white;">Contact officiel</h4>
+        <!-- <p><i class="fas fa-envelope" style="color: var(--primary-gold);"></i> hello@francisngannoufoundation.com</p> -->
+        <p><i class="fas fa-map-marker-alt"></i> Douala & Yaoundé, Cameroun</p>
+      </div>
+      <div>
+        <h4 style="color: white;">Suivre</h4>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">
+      <p>© 2025 Francis Ngannou Foundation — Adhésion ouverte aux partenaires internationaux.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function showForm(type) {
+    hideForms();
+    if(type === 'simple') {
+      document.getElementById('simpleForm').classList.add('active-form');
+      document.getElementById('simpleForm').scrollIntoView({ behavior: 'smooth' });
+    } else if(type === 'vip') {
+      document.getElementById('vipForm').classList.add('active-form');
+      document.getElementById('vipForm').scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+ 
+  function hideForms() {
+    document.getElementById('simpleForm').classList.remove('active-form');
+    document.getElementById('vipForm').classList.remove('active-form');
+  }
+
+  // Affichage des messages de retour après redirection PHP
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.get('success') === 'simple') {
+    alert('✅ Félicitations ! Votre adhésion Membre Simple a été enregistrée. Vous recevrez un email de confirmation sous 48h.');
+    window.history.replaceState({}, document.title, window.location.pathname);
+  } else if (urlParams.get('success') === 'vip') {
+    alert('👑 Félicitations ! Votre demande d\'adhésion VIP a été reçue. Notre directeur vous contactera personnellement sous 72h.');
+    window.history.replaceState({}, document.title, window.location.pathname);
+  } else if (urlParams.get('error') === 'photo_requise') {
+    alert('❌ Erreur : La photo est obligatoire pour l\'adhésion VIP. Veuillez réessayer.');
+    window.history.replaceState({}, document.title, window.location.pathname);
+  } else if (urlParams.get('error') === 'champs_manquants') {
+    alert('❌ Veuillez remplir tous les champs obligatoires.');
+    window.history.replaceState({}, document.title, window.location.pathname);
+  } else if (urlParams.get('error') === 'mail_failed') {
+    alert('❌ Une erreur technique est survenue. Veuillez réessayer ou nous contacter directement.');
+    window.history.replaceState({}, document.title, window.location.pathname);
+  }
+
+  // Prévisualisation photo VIP
+  const photoInput = document.querySelector('input[name="vip_photo"]');
+  if (photoInput) {
+    photoInput.addEventListener('change', function(e) {
+      const preview = document.getElementById('photoPreview');
+      if (this.files && this.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(event) {
+          preview.innerHTML = `<img src="${event.target.result}" style="max-width: 150px; border-radius: 12px; border: 2px solid #c9a03d;">`;
+        };
+        reader.readAsDataURL(this.files[0]);
+      } else {
+        preview.innerHTML = '';
+      }
+    });
+
+
+ //onclick = document.querySelector('submit-btn')
+    function showmessage(){
+
+   // alert('✅ Félicitations ! Votre adhésion Membre Simple a été enregistrée. Vous recevrez un email de confirmation sous 48h.');
+    alert('👑 Félicitations ! Votre demande d\'adhésion  a été reçue. Notre directeur vous contactera personnellement sous 72h.');
+
+    }
+
+  }
+</script>
+</body>
+</html>

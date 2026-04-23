@@ -1,0 +1,666 @@
+ <!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Francis Ngannou Foundation | Éducation & Combat pour l'Afrique</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #050505;
+      color: #e5e5e5;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    /* Palette sombre & or */
+    :root {
+      --bg-dark: #0a0a0a;
+      --bg-card: #111111;
+      --bg-elevated: #1a1a1a;
+      --primary-gold: #c9a03d;
+      --primary-gold-dark: #a07e2f;
+      --primary-gold-light: #dbb45c;
+      --text-dim: #b0b0b0;
+      --text-light: #e0e0e0;
+      --border-dark: #252525;
+      --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    h1, h2, h3, h4, .nav-links a, .btn, .logo {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* HEADER SOMBRE */
+    header {
+      background: rgba(5, 5, 5, 0.96);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(201, 160, 61, 0.2);
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .logo h1 {
+      font-size: 1.5rem;
+      background: linear-gradient(135deg, #ffffff 30%, var(--primary-gold) 80%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+    .logo p {
+      font-size: 0.65rem;
+      letter-spacing: 2.5px;
+      font-weight: 600;
+      color: var(--primary-gold);
+      margin-top: 5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-light);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--primary-gold);
+    }
+
+    .donate-btn {
+      background: var(--primary-gold);
+      color: #0a0a0a !important;
+      padding: 8px 24px;
+      border-radius: 40px;
+      font-weight: 800;
+      transition: var(--transition);
+    }
+    .donate-btn:hover {
+      background: var(--primary-gold-light);
+      transform: translateY(-2px);
+      color: #000 !important;
+    }
+
+    /* HERO SECTION - DARK */
+    .hero {
+      background: radial-gradient(ellipse at 30% 40%, #14100a 0%, #020202 100%);
+      padding: 90px 0 100px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "⛰️";
+      font-size: 300px;
+      opacity: 0.03;
+      position: absolute;
+      bottom: -80px;
+      right: -50px;
+      pointer-events: none;
+    }
+    .hero-grid {
+      display: flex;
+      align-items: center;
+      gap: 4rem;
+      flex-wrap: wrap;
+    }
+    .hero-content {
+      flex: 1.2;
+    }
+    .hero-badge {
+      color: var(--primary-gold);
+      font-weight: 700;
+      letter-spacing: 2px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      display: inline-block;
+      border-left: 3px solid var(--primary-gold);
+      padding-left: 12px;
+    }
+    .hero-content h1 {
+      font-size: 3.5rem;
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+      color: white;
+    }
+    .hero-content h1 span {
+      color: var(--primary-gold);
+    }
+    .hero-content p {
+      font-size: 1rem;
+      color: #bcbcbc;
+      margin: 1.5rem 0 2rem;
+      max-width: 550px;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 2rem;
+    }
+    .stat h3 {
+      font-size: 2rem;
+      color: var(--primary-gold);
+      font-weight: 800;
+    }
+    .stat p {
+      font-size: 0.8rem;
+      color: #9a9a9a;
+      margin: 0;
+    }
+    .hero-image {
+      flex: 0.9;
+      background: linear-gradient(145deg, #1e1b16, #0a0805);
+      border-radius: 30px;
+      min-height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(201,160,61,0.3);
+      box-shadow: 0 25px 40px -10px rgba(0,0,0,0.6);
+    }
+    .hero-image i {
+      font-size: 5.5rem;
+      color: var(--primary-gold);
+      text-shadow: 0 0 10px rgba(201,160,61,0.5);
+    }
+
+    /* SECTION GENERALE DARK */
+    section {
+      padding: 80px 0;
+    }
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      position: relative;
+      display: inline-block;
+      color: white;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 0;
+      width: 70px;
+      height: 3px;
+      background: var(--primary-gold);
+    }
+    .section-sub {
+      color: var(--text-dim);
+      margin-bottom: 3rem;
+      max-width: 700px;
+    }
+
+    /* CARTE MISSION DARK */
+    .mission-card {
+      background: var(--bg-card);
+      border-radius: 28px;
+      padding: 48px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+      border: 1px solid var(--border-dark);
+    }
+    .mission-text {
+      font-size: 1.05rem;
+      margin: 28px 0;
+      font-weight: 400;
+      color: #cfcfcf;
+    }
+    .highlight {
+      font-weight: 700;
+      color: var(--primary-gold);
+      background: rgba(201,160,61,0.12);
+      padding: 2px 8px;
+      border-radius: 20px;
+      display: inline-block;
+    }
+    .external-partner {
+      background: var(--bg-elevated);
+      border-radius: 20px;
+      padding: 24px 28px;
+      margin-top: 30px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      border-left: 4px solid var(--primary-gold);
+    }
+    .external-partner i {
+      font-size: 2.5rem;
+      color: var(--primary-gold);
+    }
+
+    /* PROGRAMMES GRID DARK */
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 30px;
+    }
+    .program-item {
+      background: var(--bg-card);
+      border-radius: 24px;
+      padding: 36px 24px;
+      transition: var(--transition);
+      border: 1px solid var(--border-dark);
+      text-align: center;
+    }
+    .program-item:hover {
+      transform: translateY(-6px);
+      border-color: var(--primary-gold);
+      background: #14100c;
+    }
+    .program-icon {
+      font-size: 2.6rem;
+      color: var(--primary-gold);
+      margin-bottom: 20px;
+    }
+    .program-item h3 {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+      color: white;
+    }
+    .program-item p {
+      color: #a3a3a3;
+    }
+
+    /* CTA BANNER SOMBRE */
+    .cta-banner {
+      background: linear-gradient(135deg, #0f0c08 0%, #030303 100%);
+      border-radius: 40px;
+      padding: 60px 48px;
+      text-align: center;
+      border: 1px solid rgba(201,160,61,0.25);
+    }
+    .cta-banner h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: white;
+    }
+    .btn-cta {
+      background: var(--primary-gold);
+      color: #0a0a0a;
+      padding: 14px 42px;
+      border-radius: 50px;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 20px;
+      transition: var(--transition);
+      font-size: 1rem;
+    }
+    .btn-cta:hover {
+      background: #e2b650;
+      transform: scale(1.02);
+    }
+
+    /* FOOTER DARK */
+    
+    /* Container */
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 30px;
+    padding: 0 60px;
+}
+
+
+
+/* Titles */
+.footer h4 {
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+/* Links */
+.footer ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer ul li {
+    margin-bottom: 10px;
+}
+
+.footer ul li a {
+    text-decoration: none;
+    color: #f1f1f1;
+    font-size: 14px;
+}
+
+.footer ul li a:hover {
+    text-decoration: underline;
+}
+
+/* Donate button */
+.donate-btn {
+    display: inline-block;
+    margin-top: 15px;
+    background: gold;
+    color: black;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* Social */
+.socials a {
+    margin-right: 10px;
+    font-size: 18px;
+    text-decoration: none;
+}
+
+/* Disclaimer */
+.disclaimer {
+    margin: 30px 60px;
+    padding: 20px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 5px;
+}
+
+.disclaimer h5 {
+    margin-bottom: 10px;
+}
+
+/* Bottom */
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding: 15px 60px;
+    font-size: 13px;
+}
+
+.footer-bottom a {
+    color: #fff;
+}
+
+.footer-bottom span {
+    color: gold;
+}
+
+
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+
+ .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+      .navbar {
+        flex-direction: column;
+        text-align: center;
+      }
+      .nav-links {
+        justify-content: center;
+      }
+      .hero-content h1 {
+        font-size: 2.3rem;
+      }
+      .hero-grid {
+        flex-direction: column;
+      }
+      .container {
+        padding: 0 24px;
+      }
+      section {
+        padding: 55px 0;
+      }
+      .mission-card {
+        padding: 28px;
+      }
+      .cta-banner {
+        padding: 40px 24px;
+      }
+      .hero-stats {
+        justify-content: space-between;
+        gap: 1rem;
+      }
+    }
+
+    @media (max-width: 550px) {
+      .hero-content h1 {
+        font-size: 1.9rem;
+      }
+      .nav-links {
+        gap: 1rem;
+      }
+      .donate-btn {
+        padding: 6px 18px;
+        font-size: 0.8rem;
+      }
+      .section-title {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="navbar">
+      <div class="logo">
+        <h1>FRANCIS NGANNOU<br><span style="font-size:0.7rem;">FOUNDATION</span></h1>
+        <p>LEGACY OF RESILIENCE</p>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#" class="active">Accueil</a></li>
+         <li><a href="./statut.html">Statut</a></li>
+        <li><a href="#mission">Mission</a></li>
+        <li><a href="#programme">Programmes</a></li>
+        <li><a href="./gallery.html">Gallery</a></li>
+       
+        <li><a href="#" class="donate-btn">⚡ Faire un don</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="hero-badge">6 ANS DE COMBAT · AFRIQUE</span>
+        <h1>L’héritage d’un champion<br>pour <span>tout un continent</span></h1>
+        <p>Autofinancée par Francis Ngannou depuis sa création, la fondation ouvre aujourd’hui ses portes aux partenaires internationaux pour amplifier son impact.</p>
+        <div class="hero-stats">
+          <div class="stat"><h3>6+</h3><p>années d’autofinancement</p></div>
+          <div class="stat"><h3>100%</h3><p>investi par Francis</p></div>
+          <div class="stat"><h3>2025</h3><p>appel aux donateurs</p></div>
+        </div>
+      </div>
+      <div class="hero-image">
+        <i class="fas fa-fist-raised"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission + texte exact -->
+  <div class="container" id="mission">
+    <div class="mission-card">
+      <h2 class="section-title">Notre engagement</h2>
+      <div class="mission-text">
+        <p><strong>La Foundation Francis Ngannou </strong> a été depuis<span class="highlight">6 ans</span>  <strong>entièrement autofinancé grâce aux</strong> fonds personnels de Francis Ngannou lui-même.</p>
+        <p style="margin-top: 22px;">Afin de continuer à avoir un impact,à changer et à contribuer à l'amélioration de la vie de nombreuses personnes au cameroun et en afrique,la fondation recherche pour la première fois des  <strong class="highlight">financements externes</strong>.</p>
+        <p style="margin-top: 22px;">Ainsi pour nous aider à atteindre des partenaires internatioonaux, des donateurs, des sponsors et des bénévoles, nous travaillons aux côtés de l'equipe de Live Alive</strong>. Cette collaboration s'est révélée bénéfique car elle nous permet de déployer nos nombreux programmes à une bien plus 
+          grandde echelle.</p>
+      </div>
+      <div class="external-partner">
+        <i class="fas fa-handshake"></i>
+        <div><strong style="color: var(--primary-gold);">🤝 Live Alive — partenaire stratégique</strong><br>Déploiement à grande échelle des programmes éducatifs et sportifs.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Programmes clés -->
+  <section  id="programme" style="background-color: #070707;">
+    <div class="container">
+      <h2 class="section-title">Nos axes d’impact</h2>
+      <p class="section-sub">Bâtir demain grâce à l’éducation, le sport et la dignité humaine.</p>
+      <div class="programs-grid">
+        <div class="program-item"><i class="fas fa-graduation-cap program-icon"></i><h3>Bourses d’études</h3><p>Jeunes talents camerounais accompagnés vers l’excellence.</p></div>
+        <div class="program-item"><i class="fas fa-dumbbell program-icon"></i><h3>Infrastructures MMA</h3><p>Centres sportifs et salles de combat pour canaliser l'énergie.</p></div>
+        <div class="program-item"><i class="fas fa-hand-holding-heart program-icon"></i><h3>Aide humanitaire</h3><p>Accès aux soins, alimentation, soutien aux plus démunis.</p></div>
+        <div class="program-item"><i class="fas fa-globe-africa program-icon"></i><h3>Réseau international</h3><p>Mise en relation donateurs & volontaires via Live Alive.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Appel aux partenaires -->
+  <div class="container" style="padding: 40px 0 70px;">
+    <div class="cta-banner">
+      <h2>Ensemble, portons l’espoir africain</h2>
+      <p style="max-width: 600px; margin: 0 auto; color: #c0c0c0;">Pour la première fois, la fondation accepte des fonds externes. Rejoignez les rangs des partenaires internationaux.</p>
+      <a href="./partenaire.html" class="btn-cta">Devenir partenaire <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+</main>
+
+: <footer class="footer">
+
+    <div class="footer-container">
+       
+        <!-- Col 1 -->
+        <div class="col">
+            <h4>Site map</h4>
+            <ul>
+                <li><a href="./home.html">Francis Ngannou</a></li>
+                <li><a href="./about.html">A propos</a></li>
+                <li><a href="#">Travil</a></li>
+                <li><a href="./partenaire.html">Membre</a></li>
+                <li><a href="./gallery.html">Nouveauté & Glarie</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+
+        <!-- Col 2 -->
+        <div class="col">
+            <h4>Support Us</h4>
+            <ul>
+                <li><a href="./partenaire.html">Volunteer with us</a></li>
+                <li><a href="./partenaire.html">Become our partner</a></li>
+            </ul>
+
+            <a href="#" class="donate-btn">💲 Donate Now</a>
+        </div>
+
+        <!-- Col 3 -->
+        <div class="col">
+            <h4>Our work</h4>
+            <ul>
+                <li><a href="#">What we accomplished</a></li>
+                <li><a href="#">Our Programmes</a></li>
+                <li><a href="#">Our Impact</a></li>
+                <li><a href="./partenaire.html">Be a volunteer</a></li>
+                <li><a href="#">About our founder</a></li>
+            </ul>
+        </div>
+
+        <!-- Col 4 -->
+        <div class="col">
+            <h4>Contact Us</h4>
+            <p>Let's discuss</p>
+        </div>
+
+        <!-- Col 5 -->
+        <div class="col">
+            <h4>Follow Francis Ngannou</h4>
+            <div class="socials">
+                <a href="#">🌐</a>
+                <a href="#">📷</a>
+                <a href="#">▶</a>
+                <a href="#">❌</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Disclaimer -->
+    <div class="disclaimer">
+        <h5>Disclaimer and fraud alert :</h5>
+        <p>
+            Please, be aware of fraudulent emails and scams from ill-intentioned people pretending to work for The Francis Ngannou Foundation and asking for money...
+            We are raising funds internationally; however, all our email correspondences are made from official addresses only.
+        </p>
+    </div>
+
+    <!-- Bottom -->
+    <div class="footer-bottom">
+        <p>Copyright 2023 Francis Ngannou Foundation. All rights reserved. | <a href="#">Privacy policy</a></p>
+        <p>Developed and Powered by <span>Live Alive</span></p>
+    </div>
+
+</footer>
+
+
+<script>
+    // Petit effet hover donate
+document.querySelector('.donate-btn').addEventListener('mouseover', () => {
+    document.querySelector('.donate-btn').style.transform = "scale(1.05)";
+});
+
+document.querySelector('.donate-btn').addEventListener('mouseout', () => {
+    document.querySelector('.donate-btn').style.transform = "scale(1)";
+});
+
+ // navigation active + small console
+  const navLinks = document.querySelectorAll('.nav-links a');
+  navLinks.forEach(link => {
+    link.addEventListener('click', function(e) {
+      if(this.getAttribute('href') === '#') e.preventDefault();
+      navLinks.forEach(l => l.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+  console.log("✅ Francis Ngannou Foundation — Dark theme responsive activé");
+</script>
+    
+</body>
+
+</html>
